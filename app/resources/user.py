@@ -48,3 +48,4 @@ class UserProfile(Resource):
             'email': user.email,
             'is_admin': user.is_admin
         }
+    

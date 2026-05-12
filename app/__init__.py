@@ -19,22 +19,38 @@ def create_app(config_class=Config):
 
     api = Api(app)
 
-    api.add_resource(UserRegister, '/register')
-    api.add_resource(UserLogin, '/login')
-    api.add_resource(UserProfile, '/profile')
-    api.add_resource(ProductList, '/products')
-    api.add_resource(ProductDetail, '/products/<int:product_id>')
-    api.add_resource(Cart, '/cart')
-    api.add_resource(CartItemDelete, '/cart/item/<int:product_id>')
-    api.add_resource(OrderList, '/orders')
-    api.add_resource(OrderCheckout, '/checkout')
-    api.add_resource(AdminAllOrders, '/admin/orders')
-    api.add_resource(AdminUpdateOrderStatus, '/admin/orders/<int:order_id>/status')
+    # API endpoints
+    api.add_resource(UserRegister, '/api/register')
+    api.add_resource(UserLogin, '/api/login')
+    api.add_resource(UserProfile, '/api/profile')
+    api.add_resource(ProductList, '/api/products')
+    api.add_resource(ProductDetail, '/api/products/<int:product_id>')
+    api.add_resource(Cart, '/api/cart')
+    api.add_resource(CartItemDelete, '/api/cart/item/<int:product_id>')
+    api.add_resource(OrderList, '/api/orders')
+    api.add_resource(OrderCheckout, '/api/checkout')
+    api.add_resource(AdminAllOrders, '/api/admin/orders')
+    api.add_resource(AdminUpdateOrderStatus, '/api/admin/orders/<int:order_id>/status')
+
+    # HTML pages
     @app.route('/')
-    def index():
-        return render_template('index.html')
+    def products_page():
+        return render_template('products.html')
+
+    @app.route('/cart')
+    def cart_page():
+        return render_template('cart.html')
+
+    @app.route('/orders')
+    def orders_page():
+        return render_template('orders.html')
+
     @app.route('/admin/orders')
     def admin_orders_page():
         return render_template('admin_orders.html')
-    return app
 
+    @app.route('/admin/add-product')
+    def add_product_page():
+        return render_template('add_product.html')
+
+    return app

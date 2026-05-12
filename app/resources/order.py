@@ -1,6 +1,6 @@
-from flask_restful import Resource
+from flask_restful import Resource, reqparse
 from flask_jwt_extended import jwt_required, get_jwt_identity
-from app.models import db, CartItem, Order, OrderItem
+from app.models import db, CartItem, Order, OrderItem, User   # <-- added User
 
 class OrderCheckout(Resource):
     @jwt_required()
@@ -54,9 +54,8 @@ class OrderList(Resource):
                 'items': items
             })
         return {'orders': result}, 200
-    
-    # Add at the end of order.py
 
+# ---------- ADMIN ENDPOINTS (fixed) ----------
 class AdminAllOrders(Resource):
     @jwt_required()
     def get(self):
@@ -101,3 +100,4 @@ class AdminUpdateOrderStatus(Resource):
         order.status = data['status']
         db.session.commit()
         return {'message': 'Order status updated', 'status': order.status}, 200
+    
