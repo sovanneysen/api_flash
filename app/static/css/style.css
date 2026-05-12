@@ -1,0 +1,29 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.cart-badge {
+    position: relative;
+    top: -8px;
+    right: 5px;
+    font-size: 0.7rem;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.product-card {
+    transition: transform 0.2s;
+}
+
+.product-card:hover {
+    transform: scale(1.02);
+}
+
+.toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1100;
+}
